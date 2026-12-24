@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head><meta name="AIGC" content="{&quot;Label&quot;:&quot;1&quot;,&quot;ContentProducer&quot;:&quot;CherryStudio&quot;,&quot;ProduceID&quot;:&quot;01a2a74a-2d99-710e-a9fc-6d298f09d2ea&quot;,&quot;ReservedCode1&quot;:&quot;&quot;,&quot;ContentPropagator&quot;:&quot;CherryStudio&quot;,&quot;PropagateID&quot;:&quot;01a2a74a-2d99-710e-a9fc-6d298f09d2ea&quot;,&quot;ReservedCode2&quot;:&quot;&quot;}"><meta name="author" content="Cherry Studio">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login — Mirjagonj Model High School</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="login">
+
+  <div id="site-header"></div>
+
+  <section class="page-head">
+    <div class="container">
+      <h1>🔐 Student / Teacher Login</h1>
+      <p>Dashboard e dhukte ID ar Password din.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container login-split">
+
+      <!-- Login Card (21st.dev style: centered card, monogram, fields) -->
+      <div class="card" style="max-width:460px; margin:0 auto; width:100%;">
+        <div style="text-align:center; margin-bottom:18px;">
+          <div class="brand-logo" style="width:64px; height:64px; font-size:1.3rem; margin:0 auto 10px;">MMHS</div>
+          <h2 class="card-title" style="margin-bottom:2px;">Portal Login</h2>
+          <p class="mini-note">Mirjagonj Model High School</p>
+        </div>
+
+        <div class="alert alert-error" id="loginError"></div>
+
+        <form id="loginForm" novalidate>
+          <div class="form-group">
+            <label for="loginId">User ID</label>
+            <input type="text" id="loginId" placeholder="e.g. 1001" autocomplete="username" inputmode="numeric" required />
+          </div>
+          <div class="form-group">
+            <label for="loginPass">Password</label>
+            <input type="password" id="loginPass" placeholder="••••" autocomplete="current-password" required />
+          </div>
+          <button type="submit" class="btn btn-primary">🔐 Login</button>
+        </form>
+      </div>
+
+      <!-- Test credentials hint -->
+      <div class="card" style="background:#FFF7CC; border-color:#FACC15; max-width:460px; margin:0 auto; width:100%;">
+        <h2 class="card-title">🧪 Test Accounts (Testing Only)</h2>
+        <div class="table-wrap">
+          <table style="min-width:300px;">
+            <thead><tr><th>ID</th><th>Password</th><th>Who</th></tr></thead>
+            <tbody>
+              <tr><td>1001</td><td>1234</td><td>Rahim Islam (Student)</td></tr>
+              <tr><td>1002</td><td>1234</td><td>Mim Akter (Student)</td></tr>
+              <tr><td>2001</td><td>admin123</td><td>Kamal Sir (Teacher)</td></tr>
+              <tr><td>9999</td><td>admin999</td><td>Head Admin</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="mini-note" style="margin-top:10px;">⚠️ Vul ID/password dile red error ashbe: "ID ba Password vul hoise"</p>
+      </div>
+
+    </div>
+  </section>
+
+  <div id="site-footer"></div>
+  <script src="js/users.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

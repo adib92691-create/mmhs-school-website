@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head><meta name="AIGC" content="{&quot;Label&quot;:&quot;1&quot;,&quot;ContentProducer&quot;:&quot;CherryStudio&quot;,&quot;ProduceID&quot;:&quot;01a2a745-d56d-73ab-8608-604b7d8d3951&quot;,&quot;ReservedCode1&quot;:&quot;&quot;,&quot;ContentPropagator&quot;:&quot;CherryStudio&quot;,&quot;PropagateID&quot;:&quot;01a2a745-d56d-73ab-8608-604b7d8d3951&quot;,&quot;ReservedCode2&quot;:&quot;&quot;}"><meta name="author" content="Cherry Studio">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admission — Mirjagonj Model High School</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="admission">
+
+  <div id="site-header"></div>
+
+  <section class="page-head">
+    <div class="container">
+      <h1>📝 Admission</h1>
+      <p>2026 shal e bhorti hote chaile nicherg form ti puron kore submit korun.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+
+      <div class="alert alert-success" id="admissionSuccess">
+        ✅ Application Received! Amader protinidhi sobrai 3 din er moddhe phone korbe.
+      </div>
+
+      <div class="card">
+        <h2 class="card-title"> Admission Form (2026 Session)</h2>
+        <form id="admissionForm" novalidate>
+          <div class="form-group">
+            <label for="admName">Student Name *</label>
+            <input type="text" id="admName" placeholder="e.g. Rahim Islam" required />
+          </div>
+          <div class="form-group">
+            <label for="admClass">Class *</label>
+            <select id="admClass" required>
+              <option value="">-- Class bachun --</option>
+              <option>Class 6</option>
+              <option>Class 7</option>
+              <option>Class 8</option>
+              <option>Class 9</option>
+              <option>Class 10</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="admPhone">Guardian Phone *</label>
+            <input type="tel" id="admPhone" placeholder="01XXXXXXXXX" inputmode="numeric" required />
+          </div>
+          <div class="form-group">
+            <label for="admGuardian">Guardian Name *</label>
+            <input type="text" id="admGuardian" placeholder="e.g. Abdul Karim" required />
+          </div>
+          <button type="submit" class="btn btn-yellow">📨 Submit Application</button>
+        </form>
+      </div>
+
+      <div class="card" style="background:#EFF6FF;">
+        <h2 class="card-title">ℹ️ Admission Info</h2>
+        <p>• Bortoman academic session e Class 6-10 e bhorti cholche.<br />
+        • Form submit korar por admission test er tarikh SMS e janano hobe.<br />
+        • Dorkari kayekta document: birth certificate, previous marksheet, 2 ta passport photo.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <div id="site-footer"></div>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head><meta name="AIGC" content="{&quot;Label&quot;:&quot;1&quot;,&quot;ContentProducer&quot;:&quot;CherryStudio&quot;,&quot;ProduceID&quot;:&quot;01a2a73e-ba64-739a-a2cb-66469ff38c51&quot;,&quot;ReservedCode1&quot;:&quot;&quot;,&quot;ContentPropagator&quot;:&quot;CherryStudio&quot;,&quot;PropagateID&quot;:&quot;01a2a73e-ba64-739a-a2cb-66469ff38c51&quot;,&quot;ReservedCode2&quot;:&quot;&quot;}"><meta name="author" content="Cherry Studio">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Classes — Mirjagonj Model High School</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="classes">
+
+  <div id="site-header"></div>
+
+  <section class="page-head">
+    <div class="container">
+      <h1>📚 Classes &amp; Routine</h1>
+      <p>Class 6 theke 10 porjonto prottek class er weekly routine.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+
+      <div class="class-tabs" id="classTabs">
+        <button class="class-tab active" data-class="6">Class 6</button>
+        <button class="class-tab" data-class="7">Class 7</button>
+        <button class="class-tab" data-class="8">Class 8</button>
+        <button class="class-tab" data-class="9">Class 9</button>
+        <button class="class-tab" data-class="10">Class 10</button>
+      </div>
+
+      <div class="table-wrap">
+        <table id="routineTable">
+          <thead>
+            <tr><th>Day</th><th>1st (10:00)</th><th>2nd (10:45)</th><th>3rd (11:30)</th><th>4th (12:15)</th><th>5th (1:00)</th><th>6th (1:45)</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <p class="section-sub" style="margin-top:12px;">⏰ Class time: 10:00 AM - 4:00 PM • Saturday to Thursday • 6 periods per day. Tap a class button to switch routine.</p>
+
+    </div>
+  </section>
+
+  <div id="site-footer"></div>
+  <script src="js/app.js"></script>
+  <script>
+    /* Weekly routines: Sonibar theke Brihospotibar, 6 period */
+    var DAYS = ["Sonibar", "Robibar", "Sombar", "Mongolbar", "Mangalbar", "Brihospotibar"];
+    var ROUTINES = {
+      "6": [
+        ["Bangla", "English", "Math", "Science", "Religion", "Games"],
+        ["Math", "Bangla", "ICT", "English", "Science", "Arts"],
+        ["English", "Math", "Bangla", "Religion", "ICT", "Games"],
+        ["Science", "English", "Social Sci", "Bangla", "Math", "Library"],
+        ["Bangla", "Science", "Math", "ICT", "English", "Games"],
+        ["Math", "Religion", "English", "Bangla", "Social Sci", "Sports"]
+      ],
+      "7": [
+        ["English", "Bangla", "Science", "Math", "ICT", "Games"],
+        ["Bangla", "Math", "English", "Religion", "Science", "Arts"],
+        ["Math", "English", "Social Sci", "Bangla", "ICT", "Games"],
+        ["Science", "Math", "Bangla", "English", "Religion", "Library"],
+        ["ICT", "English", "Math", "Science", "Bangla", "Games"],
+        ["Religion", "Bangla", "Math", "English", "Science", "Sports"]
+      ],
+      "8": [
+        ["Math", "Science", "Bangla", "English", "ICT", "Games"],
+        ["Science", "Bangla", "Math", "Social Sci", "English", "Arts"],
+        ["Bangla", "ICT", "English", "Math", "Science", "Games"],
+        ["English", "Religion", "Math", "Science", "Bangla", "Library"],
+        ["Math", "English", "Science", "ICT", "Bangla", "Games"],
+        ["Social Sci", "Math", "Religion", "English", "Bangla", "Sports"]
+      ],
+      "9": [
+        ["Physics", "Chemistry", "Bangla", "English", "Math", "Games"],
+        ["Bangla", "Math", "Physics", "ICT", "English", "Biology"],
+        ["English", "Physics", "Math", "Chemistry", "Religion", "Games"],
+        ["Chemistry", "Bangla", "Biology", "Math", "Physics", "Library"],
+        ["Math", "English", "ICT", "Physics", "Chemistry", "Games"],
+        ["ICT", "Chemistry", "Bangla", "Physics", "English", "Sports"]
+      ],
+      "10": [
+        ["Bangla", "English", "Math", "Science", "ICT", "Religion"],
+        ["Math", "Bangla", "Science", "English", "Religion", "Games"],
+        ["English", "Math", "ICT", "Bangla", "Science", "Games"],
+        ["Science", "ICT", "Bangla", "Math", "English", "Library"],
+        ["ICT", "Science", "English", "Religion", "Math", "Games"],
+        ["Religion", "English", "Math", "Science", "Bangla", "Sports"]
+      ]
+    };
+
+    function renderRoutine(cls) {
+      var tbody = document.querySelector("#routineTable tbody");
+      var rows = ROUTINES[cls] || [];
+      var html = "";
+      for (var i = 0; i < DAYS.length; i++) {
+        html += "<tr><td class='hl'>" + DAYS[i] + "</td>";
+        for (var j = 0; j < rows[i].length; j++) {
+          html += "<td>" + rows[i][j] + "</td>";
+        }
+        html += "</tr>";
+      }
+      tbody.innerHTML = html;
+    }
+
+    document.querySelectorAll("#classTabs .class-tab").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        document.querySelectorAll("#classTabs .class-tab").forEach(function (b) { b.classList.remove("active"); });
+        btn.classList.add("active");
+        renderRoutine(btn.dataset.class);
+      });
+    });
+
+    renderRoutine("6");
+  </script>
+</body>
+</html>
